@@ -1,0 +1,14 @@
+{
+  "name": "aidos",
+  "version": "0.1.0",
+  "description": "A privacy guardian for AI agents: personal data leaves only if the task needs it or you say yes.",
+  "type": "module",
+  "license": "MPL-2.0",
+  "bin": { "aidos": "src/aidos.js" },
+  "scripts": {
+    "demo": "node demo/scenario.js",
+    "demo:rental": "node demo/scenario.js rental",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
