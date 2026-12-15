@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/aidos-mark.svg">
+    <img src="docs/brand/aidos-mark-dark.svg" alt="Aidos logo: a doorway with one dot crossing it" width="96">
+  </picture>
+</p>
+
 # Aidos
 
 **A privacy guardian for AI agents. Personal data leaves only if the task needs it, or if you say yes. If you don't answer, nothing is sent.**
