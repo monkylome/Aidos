@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-First prototype.
+First prototype. Licensed under the AGPL-3.0.
 
 - MCP proxy that checks every tool call before it leaves
 - Detection of personal data with checksums, field names and words

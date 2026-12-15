@@ -145,4 +145,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/architecture.md](docs/architecture
 
 ## License
 
-[MPL-2.0](LICENSE)
+Aidos is free software under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). You can use, study, change and share it. If you change it and offer it to others, including as a service over a network, you must share your changes under the same license.
+
+For a commercial license without these terms, open an issue or contact the author through GitHub.

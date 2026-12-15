@@ -24,6 +24,10 @@ npm run demo    # story A
 - A **country pack** for your national IDs, with checksum validation and tests.
 - Words for **health and other special categories** in your language, in `TEXT_TOPICS` in `src/detect.js`.
 
+## License of contributions
+
+Aidos is licensed under the AGPL-3.0. By sending a pull request, you agree that your contribution is licensed under the same terms.
+
 ## Pull requests
 
 - One change per pull request, with tests.
