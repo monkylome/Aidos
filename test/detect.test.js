@@ -16,8 +16,27 @@ test("Greek pack: a valid ΑΦΜ is found, random 9 digits are not", () => {
   assert.deepEqual(types({ note: "order 123456789" }), []);
 });
 
-test("health mentioned in free text is found", () => {
+test("VAT numbers: Greek (EL), Spanish (ES), German (DE), each with its own check", () => {
+  assert.deepEqual(types({ vat_note: "EL090000045" }), ["tax_id"]);
+  assert.deepEqual(types({ note: "ES12345678Z" }), ["tax_id"]);
+  assert.deepEqual(types({ note: "DE136695976" }), ["tax_id"]);
+  assert.deepEqual(types({ note: "DE136695977" }), []);
+});
+
+test("German pack: a valid Steuer-ID is found, a wrong check digit is not", () => {
+  assert.deepEqual(types({ note: "Steuer-ID 86095742719" }), ["tax_id"]);
+  assert.deepEqual(types({ note: "ref 86095742718" }), []);
+});
+
+test("Spanish pack: valid NIF and NIE are found, a wrong check letter is not", () => {
+  assert.deepEqual(types({ note: "NIF 12345678Z" }), ["tax_id"]);
+  assert.deepEqual(types({ note: "NIE X1234567L" }), ["tax_id"]);
+  assert.deepEqual(types({ note: "NIF 12345678A" }), []);
+});
+
+test("health mentioned in free text is found, in more than one language", () => {
   assert.deepEqual(types({ notes: "He was on sick leave" }), ["health"]);
+  assert.deepEqual(types({ notes: "Estuvo de baja médica" }), ["health"]);
 });
 
 test("field names are enough for special categories", () => {

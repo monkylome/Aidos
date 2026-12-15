@@ -1,4 +1,5 @@
 // Country pack: Greece. Adds national identifiers that generic detectors can't know about.
+// The ΑΦΜ is both the tax ID and, with the EL prefix, the VAT number.
 // A pack is just a list of detectors. Anyone can write one for their country (see README).
 
 // ΑΦΜ (tax ID): 9 digits, last digit is a checksum.
@@ -30,6 +31,7 @@ export function luhn(digits) {
 export default {
   country: "GR",
   detectors: [
+    { type: "tax_id", label: "Greek VAT number (EL + ΑΦΜ)", pattern: /\bEL\d{9}\b/g, valid: (s) => validAfm(s.slice(2)) },
     { type: "tax_id", label: "Greek tax ID (ΑΦΜ)", pattern: /\b\d{9}\b/g, valid: validAfm },
     { type: "national_id", label: "Greek social security no. (ΑΜΚΑ)", pattern: /\b\d{11}\b/g, valid: validAmka },
   ],

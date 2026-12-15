@@ -5,8 +5,10 @@
 
 import { luhn } from "./packs/gr.js";
 import gr from "./packs/gr.js";
+import es from "./packs/es.js";
+import de from "./packs/de.js";
 
-const PACKS = [gr]; // country packs: add yours here
+const PACKS = [gr, es, de]; // country packs: add yours here
 
 // IBAN: country code, 2 check digits, up to 30 letters/digits. Valid only if mod-97 == 1.
 function validIban(raw) {
