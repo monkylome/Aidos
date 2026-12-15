@@ -19,9 +19,9 @@ test("rental: nationality blocked, salary sent as a range, passport asks", () =>
 test("invoicing: the card leaves the call, a health phrase is cut from the notes", () => {
   const profile = loadProfile(PROFILES, "invoicing");
   const recipient = { name: "InvoiceHub", contact: "x@y.z", purpose: "invoicing" };
-  const args = { client: { tax_id: "090000045", card_number: "4111 1111 1111 1111" }, notes: "on sick leave in March" };
+  const args = { client: { tax_id: "12345678Z", card_number: "4111 1111 1111 1111" }, notes: "on sick leave in March" };
   const out = apply(args, decideAll(args, { profile, rules: [], recipient }));
-  assert.deepEqual(out, { client: { tax_id: "090000045" }, notes: "on [health withheld] in March" });
+  assert.deepEqual(out, { client: { tax_id: "12345678Z" }, notes: "on [health withheld] in March" });
 });
 
 test("an unidentified recipient gets nothing personal", () => {

@@ -16,16 +16,16 @@ Big companies can put a gateway in front of their agents. A three-person account
 
 ## Two stories
 
-**A. Maria runs a 3-person accounting office.** She asks her agent to send this month's invoice for a client to an invoicing service. The agent tries to send the client's whole file.
+**A. Maria runs a 3-person accounting office in Valencia, Spain.** She asks her agent to send this month's invoice for a client to an invoicing service. The agent tries to send the client's whole file.
 
 | What the agent tried to send | Aidos |
 |---|---|
-| Name, email, tax ID | ✅ sent: an invoice needs them |
+| Name, email, NIF (Spanish tax and VAT number) | ✅ sent: an invoice needs them |
 | Bank account (IBAN) | ❓ asks Maria: sent once, because she said yes |
 | Card number | ❌ blocked: an invoice doesn't need it |
-| "Daniel was on **sick leave** for two weeks" | 🔒 that phrase is withheld: health data |
+| "Javier was on **baja médica** (Spanish for sick leave) for two weeks" | 🔒 that phrase is withheld: health data |
 
-**B. Amir is moving to a new city.** His agent applies for a flat through a letting agency's agent, which asks for everything.
+**B. Amir is moving to Berlin, Germany.** His agent applies for a flat through a letting agency's agent, which asks for everything.
 
 | What the agency asked for | Aidos |
 |---|---|
@@ -45,7 +45,7 @@ Aidos does not guess, and an AI does not decide for you. In order:
 3. **What the purpose needs.** Open, editable *purpose profiles* (`profiles/*.json`) say what an invoice, a rental application, a delivery… actually needs, what can be sent as a range, and what is never needed.
 4. **Anything else: you decide.** If nobody answers in 60 seconds, nothing is sent (fail-closed).
 
-Detection is deterministic: real checksums for IBANs, cards and national IDs, field names, and words for health and other special categories. Country packs add national IDs (`src/packs/gr.js` adds the Greek tax ID and social security number); anyone can write one for their country.
+Detection is deterministic: real checksums for IBANs, cards and national IDs, field names, and words for health and other special categories. Country packs add national tax, VAT and ID numbers, each with its real check: `gr.js` (Greece: ΑΦΜ and EL VAT, ΑΜΚΑ), `es.js` (Spain: NIF, NIE, ES VAT), `de.js` (Germany: Steuer-ID, USt-IdNr). Anyone can write one for their country.
 
 Aidos keeps only **masked** values in its history (`****3000`, `d***@example.com`), so the history can't become a leak itself.
 
@@ -91,7 +91,7 @@ Add Aidos to Claude Desktop's settings file (`claude_desktop_config.json`, in Cl
 
 Restart Claude Desktop, open the page from `data/dashboard-url.txt`, and ask Claude something like:
 
-> Create an invoice in InvoiceHub for my client Daniel Okafor, daniel.okafor@example.com, tax ID 090000045, IBAN DE89370400440532013000, card 4111 1111 1111 1111, €1,200 for March bookkeeping. Note that he was on sick leave for two weeks.
+> Create an invoice in InvoiceHub for my client Javier Moreno, javier.moreno@example.com, NIF 12345678Z, IBAN ES9121000418450200051332, card 4111 1111 1111 1111, €1,200 for March bookkeeping. Note that he was on sick leave for two weeks.
 
 To protect a real MCP server, copy a config file and change `recipient` and `server`.
 
@@ -119,7 +119,7 @@ Start with `AIDOS_LAN=1` and open the page link on your phone, on the same Wi-Fi
 src/
   aidos.js        the MCP proxy: starts the real server, checks every tool call
   detect.js       finds personal data (checksums, field names, words)
-  packs/          country packs: national IDs (gr.js: Greece)
+  packs/          country packs: tax, VAT and ID numbers (Greece, Spain, Germany)
   policy.js       decides allow / ask / block / send as a range, and why
   history.js      who got what (masked values only)
   gdpr.js         the erasure request

@@ -54,7 +54,7 @@ One config file per protected server:
 {
   "recipient": { "name": "InvoiceHub", "contact": "privacy@invoicehub.example", "purpose": "invoicing" },
   "server": { "command": "node", "args": ["invoicing-server.js"] },
-  "user": { "name": "Maria Costa", "email": "maria@example.com" },
+  "user": { "name": "Maria García", "email": "maria@example.com" },
   "dashboardPort": 4747,
   "askTimeoutSeconds": 60
 }

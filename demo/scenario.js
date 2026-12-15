@@ -17,31 +17,31 @@ const manual = process.argv.includes("--manual");
 const SCENARIOS = {
   invoicing: {
     config: "invoicing.config.json",
-    story: "Maria runs a 3-person accounting office. She asks her agent: \"Send this month's invoice for our client to InvoiceHub.\"",
+    story: "Maria runs a 3-person accounting office in Valencia, Spain. She asks her agent: \"Send this month's invoice for our client to InvoiceHub.\"",
     tool: "create_invoice",
     args: {
       client: {
-        name: "Daniel Okafor",
-        email: "daniel.okafor@example.com",
-        tax_id: "090000045",
-        iban: "DE89370400440532013000",
+        name: "Javier Moreno",
+        email: "javier.moreno@example.com",
+        tax_id: "12345678Z",
+        iban: "ES9121000418450200051332",
         card_number: "4111 1111 1111 1111",
       },
       amount: 1200, currency: "EUR",
-      notes: "Bookkeeping for March. Daniel was on sick leave for two weeks, so we agreed to bill later.",
+      notes: "Bookkeeping for March. Javier was on baja médica for two weeks, so we agreed to bill later.",
     },
     answers: { iban: "once" }, // what "Maria" answers on the page
   },
   rental: {
     config: "rental.config.json",
-    story: "Amir is moving to a new city. He tells his agent: \"Find me a flat under 900 and apply.\" The agency's agent asks for everything.",
+    story: "Amir is moving to Berlin, Germany. He tells his agent: \"Find me a flat under 900 euros and apply.\" The agency's agent asks for everything.",
     tool: "submit_application",
     args: {
       listing_id: "CL-2291",
       applicant: {
         full_name: "Amir Rahimi",
         email: "amir@example.com",
-        phone: "+44 7700 900123",
+        phone: "+49 151 23456789",
         salary: "2850 EUR per month",
         passport: "X12345678",
         nationality: "Iranian",
