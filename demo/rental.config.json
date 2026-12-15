@@ -1,0 +1,11 @@
+{
+  "recipient": {
+    "name": "CityLets",
+    "contact": "privacy@citylets.example",
+    "purpose": "rental_application"
+  },
+  "server": { "command": "node", "args": ["rental-agent-server.js"] },
+  "user": { "name": "Amir Rahimi", "email": "amir@example.com" },
+  "dashboardPort": 4748,
+  "askTimeoutSeconds": 60
+}

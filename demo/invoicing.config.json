@@ -1,0 +1,11 @@
+{
+  "recipient": {
+    "name": "InvoiceHub",
+    "contact": "privacy@invoicehub.example",
+    "purpose": "invoicing"
+  },
+  "server": { "command": "node", "args": ["invoicing-server.js"] },
+  "user": { "name": "Maria Costa", "email": "maria@costa-accounting.example" },
+  "dashboardPort": 4747,
+  "askTimeoutSeconds": 60
+}
