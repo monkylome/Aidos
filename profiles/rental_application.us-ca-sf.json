@@ -1,0 +1,21 @@
+{
+  "purpose": "rental_application",
+  "jurisdiction": "US-CA-SF",
+  "description": "Applying to rent a home in San Francisco, California, through a landlord's or agency's agent.",
+  "source": "Federal Fair Housing Act; California Civil Code 1940.3 and Fair Employment and Housing Act; San Francisco Fair Chance Ordinance. Starter profile: to be reviewed by a housing lawyer.",
+  "allowed": ["name", "email", "phone"],
+  "ask": ["passport", "national_id", "iban", "address", "criminal_history"],
+  "never": ["immigration_status", "nationality", "health", "religion", "family_status", "card_number", "birth_date"],
+  "transform": { "income": "income_range" },
+  "reasons": {
+    "immigration_status": "California law: landlords may not ask about citizenship or immigration status (Civil Code 1940.3)",
+    "nationality": "Fair Housing Act: no discrimination by national origin",
+    "family_status": "Fair Housing Act and California law: no discrimination by familial or marital status",
+    "health": "Fair Housing Act: no discrimination by disability",
+    "religion": "Fair Housing Act: no discrimination by religion",
+    "income": "Ability to pay can be shown with a range; California lets you offer other proof instead of a credit check",
+    "national_id": "California: a landlord may not require an SSN; you can offer your passport instead",
+    "passport": "Accepted ID in California instead of an SSN; usually only needed once you are approved",
+    "criminal_history": "San Francisco Fair Chance Ordinance: affordable housing may not ask on the application; for other housing, your call"
+  }
+}

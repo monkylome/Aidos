@@ -9,9 +9,16 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export function loadProfile(dir, purpose) {
-  const file = path.join(dir, `${purpose}.json`);
-  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+// Laws differ by place, so a profile can have local versions: rental_application.us-ca-sf.json
+// is used for jurisdiction "US-CA-SF", then rental_application.us-ca.json, then rental_application.json.
+export function loadProfile(dir, purpose, jurisdiction = "") {
+  const parts = jurisdiction.toLowerCase().split("-").filter(Boolean);
+  for (let n = parts.length; n >= 0; n--) {
+    const suffix = n ? `.${parts.slice(0, n).join("-")}` : "";
+    const file = path.join(dir, `${purpose}${suffix}.json`);
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf8"));
+  }
+  return null;
 }
 
 export function loadRules(file) {
@@ -38,11 +45,12 @@ export function decide(finding, { profile, rules, recipient }) {
   if (!profile) return { action: "ask", reason: `No profile for the purpose "${recipient.purpose}": you decide` };
 
   const label = profile.purpose.replace(/_/g, " ");
-  if (profile.never?.includes(type)) return { action: "block", reason: `Not needed for ${label}` };
-  if (profile.transform?.[type]) return { action: "transform", to: profile.transform[type], reason: `For ${label}, a range is enough: the exact figure stays with you` };
-  if (profile.allowed?.includes(type)) return { action: "allow", reason: `Needed for ${label}` };
+  const why = profile.reasons?.[type]; // a local profile can say which law applies
+  if (profile.never?.includes(type)) return { action: "block", reason: why || `Not needed for ${label}` };
+  if (profile.transform?.[type]) return { action: "transform", to: profile.transform[type], reason: why || `For ${label}, a range is enough: the exact figure stays with you` };
+  if (profile.allowed?.includes(type)) return { action: "allow", reason: why || `Needed for ${label}` };
   if (profile.ask?.includes(type)) {
-    return { action: "ask", reason: profile.conditions?.[type] || `Sometimes needed for ${label}: your call` };
+    return { action: "ask", reason: why || profile.conditions?.[type] || `Sometimes needed for ${label}: your call` };
   }
   return { action: "ask", reason: `Not covered by the ${label} profile: your call` };
 }
