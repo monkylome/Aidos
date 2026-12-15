@@ -1,0 +1,9 @@
+{
+  "purpose": "invoicing",
+  "description": "Sending a client's details to an invoicing service so an invoice can be issued.",
+  "source": "Starter profile. Based on what an invoice legally needs in most countries: who, tax ID, address, amount.",
+  "allowed": ["name", "email", "address", "tax_id"],
+  "ask": ["iban", "phone"],
+  "never": ["card_number", "health", "religion", "nationality", "family_status", "national_id", "passport", "birth_date", "income"],
+  "transform": {}
+}

@@ -1,0 +1,10 @@
+{
+  "purpose": "rental_application",
+  "description": "Applying to rent a home through a landlord's or agency's agent.",
+  "source": "Starter profile. Many data protection authorities say landlords may check identity and ability to pay, not origin, health or family life.",
+  "allowed": ["name", "email", "phone"],
+  "ask": ["iban", "address", "passport"],
+  "never": ["nationality", "health", "religion", "family_status", "card_number", "national_id", "birth_date"],
+  "transform": { "income": "income_range" },
+  "conditions": { "passport": "Only once a viewing is confirmed: identity is checked when the lease is signed." }
+}
