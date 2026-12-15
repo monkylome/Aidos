@@ -25,16 +25,18 @@ Big companies can put a gateway in front of their agents. A three-person account
 | Card number | ❌ blocked: an invoice doesn't need it |
 | "Javier was on **baja médica** (Spanish for sick leave) for two weeks" | 🔒 that phrase is withheld: health data |
 
-**B. Amir is moving to Berlin, Germany.** His agent applies for a flat through a letting agency's agent, which asks for everything.
+**B. Amir is moving to San Francisco.** His agent applies for a flat through a letting agency's agent, which asks for everything. Each answer from Aidos names the law behind it.
 
-| What the agency asked for | Aidos |
-|---|---|
-| Name, email, phone | ✅ sent |
-| Salary: 2,850 | ↘ sent as "over 2500": a range is enough |
-| Passport | ⏸ asks Amir: only once a viewing is confirmed |
-| Nationality, marital status, a disability | ❌ blocked: a rental application doesn't need them |
+| What the agency asked for | Aidos | Why |
+|---|---|---|
+| Name, email, phone | ✅ sent | needed to apply |
+| Salary: $4,800 a month | ↘ sent as "over 4500" | a range shows ability to pay |
+| Citizenship or immigration status | ❌ blocked | California: landlords may not ask (Civil Code 1940.3) |
+| Nationality, marital status, a disability | ❌ blocked | Fair Housing Act |
+| SSN | ❓ asks Amir | California: an SSN can't be required; a passport can be offered instead |
+| Criminal record | ❓ asks Amir | San Francisco Fair Chance Ordinance covers affordable housing |
 
-Afterwards, both can open the page, see **who got what**, and press **Ask to delete**: Aidos writes a GDPR erasure request (Articles 17 and 19), with the one-month deadline, for them to read and send.
+Afterwards, both can open the page, see **who got what**, and press **Ask to delete**: Aidos writes the request under the law where the recipient is, for them to read and send. Maria's is a GDPR erasure request (Articles 17 and 19, one month). Amir's is a CCPA deletion request (Civil Code 1798.105, 45 days).
 
 ## How it decides
 
@@ -42,10 +44,10 @@ Aidos does not guess, and an AI does not decide for you. In order:
 
 1. **Your own rules** always win. Say "always" once and it becomes a rule you can read and delete (`data/rules.json`).
 2. **Who is asking.** A recipient that doesn't say who it is and how to reach it gets nothing personal.
-3. **What the purpose needs.** Open, editable *purpose profiles* (`profiles/*.json`) say what an invoice, a rental application, a delivery… actually needs, what can be sent as a range, and what is never needed.
+3. **What the purpose needs, where you are.** Open, editable *purpose profiles* (`profiles/*.json`) say what an invoice, a rental application, a delivery… actually needs, what can be sent as a range, and what is never needed. A profile can have local versions with the law behind each answer (`rental_application.us-ca-sf.json`).
 4. **Anything else: you decide.** If nobody answers in 60 seconds, nothing is sent (fail-closed).
 
-Detection is deterministic: real checksums for IBANs, cards and national IDs, field names, and words for health and other special categories. Country packs add national tax, VAT and ID numbers, each with its real check: `gr.js` (Greece: ΑΦΜ and EL VAT, ΑΜΚΑ), `es.js` (Spain: NIF, NIE, NIF-IVA), `de.js` (Germany: Steuer-ID, USt-IdNr). Anyone can write one for their country.
+Detection is deterministic: real checksums for IBANs, cards and national IDs, field names, and words for health and other special categories. Country packs add national tax, VAT and ID numbers, each with its real check: `gr.js` (Greece: ΑΦΜ and EL VAT, ΑΜΚΑ), `es.js` (Spain: NIF, NIE, NIF-IVA), `de.js` (Germany: Steuer-ID, USt-IdNr), `us.js` (United States: SSN). Anyone can write one for their country.
 
 Aidos keeps only **masked** values in its history (`****3000`, `d***@example.com`), so the history can't become a leak itself.
 
@@ -109,9 +111,9 @@ Start with `AIDOS_LAN=1` and open the page link on your phone, on the same Wi-Fi
 
 ## Limits
 
-- Aidos sees what passes through it. It can't see what the recipient does afterwards; that's why the erasure request asks the recipient to inform everyone it shared the data with (GDPR Article 19).
+- Aidos sees what passes through it. It can't see what the recipient does afterwards; that's why the erasure request asks the recipient to inform everyone it shared the data with (GDPR Article 19; under the CCPA, to tell its service providers).
 - Word lists miss things. That's why anything unclear goes to you, and why nothing goes out without an answer.
-- The GDPR letter is a template, not legal advice.
+- The GDPR and CCPA requests and the legal reasons in the profiles are templates, not legal advice. They should be reviewed by lawyers in each place.
 
 ## Project layout
 
@@ -119,12 +121,12 @@ Start with `AIDOS_LAN=1` and open the page link on your phone, on the same Wi-Fi
 src/
   aidos.js        the MCP proxy: starts the real server, checks every tool call
   detect.js       finds personal data (checksums, field names, words)
-  packs/          country packs: tax, VAT and ID numbers (Greece, Spain, Germany)
+  packs/          country packs: tax, VAT and ID numbers (Greece, Spain, Germany, US)
   policy.js       decides allow / ask / block / send as a range, and why
   history.js      who got what (masked values only)
-  gdpr.js         the erasure request
+  erasure.js      the deletion request: GDPR (EU) or CCPA (California)
   dashboard.js    the local page for questions and history
-profiles/         what each purpose needs (invoicing, rental application)
+profiles/         what each purpose needs, with local versions (rental application in San Francisco)
 demo/             pretend services and the two stories
 test/             node:test, no dependencies
 docs/             architecture, how to write profiles and country packs

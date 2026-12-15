@@ -25,10 +25,13 @@ A profile says what a kind of task actually needs. File: `profiles/<purpose>.jso
 | `ask` | the user decides; `conditions` gives the question its reason |
 | `never` | not sent |
 | `transform` | sent in a reduced form (`income_range` is the only one so far) |
+| `reasons` | optional: the reason shown to the user for a type, e.g. the law behind it |
 
 A type not listed anywhere is asked about.
 
-**Data types:** `name`, `email`, `phone`, `address`, `birth_date`, `tax_id`, `national_id`, `passport`, `iban`, `card_number`, `income`, `health`, `religion`, `nationality`, `family_status`.
+**Local versions.** Laws differ by place. Add the jurisdiction to the file name: `rental_application.us-ca-sf.json` is used for a recipient with `"jurisdiction": "US-CA-SF"`, and falls back to `rental_application.us-ca.json`, `rental_application.us.json` and finally `rental_application.json`. Put the law behind each answer in `reasons`.
+
+**Data types:** `name`, `email`, `phone`, `address`, `birth_date`, `tax_id`, `national_id`, `passport`, `iban`, `card_number`, `income`, `health`, `religion`, `nationality`, `immigration_status`, `family_status`, `criminal_history`.
 
 **Good practice:** fill in `source`. A profile is a claim about what a task needs; say what it is based on, so others can check it.
 

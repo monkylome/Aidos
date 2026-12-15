@@ -8,6 +8,7 @@ agent ──stdin/stdout──► aidos.js ──stdin/stdout──► real MCP 
                            ├── detect.js    what personal data is in the call?
                            ├── policy.js    is it needed for this purpose? (rules → recipient → profile → ask)
                            ├── history.js   record what happened, masked
+                           ├── erasure.js   deletion request: GDPR or CCPA
                            └── dashboard.js ask the user, show who got what
 ```
 
@@ -32,7 +33,7 @@ If anything in this path throws, the call is answered with an error and does not
 |---|---|---|
 | 1 | The user's rules, `data/rules.json` | "Always send my IBAN to InvoiceHub" |
 | 2 | The recipient's identity, from the config | No name or contact → nothing personal |
-| 3 | The purpose profile, `profiles/<purpose>.json` | A rental application never needs nationality |
+| 3 | The purpose profile for the place, `profiles/<purpose>[.<jurisdiction>].json` | In San Francisco, a landlord may not ask about immigration status |
 | 4 | The user, on the page | Not covered → ask; no answer → not sent |
 
 ## Data on disk
@@ -52,13 +53,15 @@ One config file per protected server:
 
 ```json
 {
-  "recipient": { "name": "InvoiceHub", "contact": "privacy@invoicehub.example", "purpose": "invoicing" },
+  "recipient": { "name": "InvoiceHub", "contact": "privacy@invoicehub.example", "purpose": "invoicing", "jurisdiction": "EU-ES" },
   "server": { "command": "node", "args": ["invoicing-server.js"] },
   "user": { "name": "Maria García", "email": "maria@example.com" },
   "dashboardPort": 4747,
   "askTimeoutSeconds": 60
 }
 ```
+
+`jurisdiction` says where the recipient is. It picks the local profile (`US-CA-SF` tries `.us-ca-sf`, then `.us-ca`, then `.us`, then the general profile) and the deletion request (`US-CA…` → CCPA, otherwise GDPR).
 
 Environment variables: `AIDOS_DATA` (data folder), `AIDOS_PORT`, `AIDOS_LAN=1` (page reachable on the local network), `AIDOS_ASK_TIMEOUT` (seconds), `AIDOS_CONFIG`.
 

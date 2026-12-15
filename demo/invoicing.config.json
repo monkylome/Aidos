@@ -2,7 +2,8 @@
   "recipient": {
     "name": "InvoiceHub",
     "contact": "privacy@invoicehub.example",
-    "purpose": "invoicing"
+    "purpose": "invoicing",
+    "jurisdiction": "EU-ES"
   },
   "server": { "command": "node", "args": ["invoicing-server.js"] },
   "user": { "name": "Maria García", "email": "maria@garcia-asesores.example" },

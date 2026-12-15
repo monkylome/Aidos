@@ -34,22 +34,25 @@ const SCENARIOS = {
   },
   rental: {
     config: "rental.config.json",
-    story: "Amir is moving to Berlin, Germany. He tells his agent: \"Find me a flat under 900 euros and apply.\" The agency's agent asks for everything.",
+    story: "Amir is moving to San Francisco. He tells his agent: \"Find me a flat under $3,000 and apply.\" The agency's agent asks for everything.",
     tool: "submit_application",
     args: {
       listing_id: "CL-2291",
       applicant: {
         full_name: "Amir Rahimi",
         email: "amir@example.com",
-        phone: "+49 151 23456789",
-        salary: "2850 EUR per month",
+        phone: "+1 415 555 0134",
+        salary: "4,800 USD per month",
+        ssn: "512-44-8193",
+        immigration_status: "H-1B visa",
         passport: "X12345678",
         nationality: "Iranian",
         marital_status: "Married, one child",
+        criminal_record: "None",
       },
       message: "Happy to view any time. I have a disability, so a ground floor flat would help.",
     },
-    answers: { passport: "deny" }, // no viewing confirmed yet
+    answers: { passport: "deny", national_id: "deny", criminal_history: "deny" }, // nothing until a viewing is confirmed
   },
 };
 
