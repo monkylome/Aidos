@@ -7,8 +7,9 @@ import { luhn } from "./packs/gr.js";
 import gr from "./packs/gr.js";
 import es from "./packs/es.js";
 import de from "./packs/de.js";
+import us from "./packs/us.js";
 
-const PACKS = [gr, es, de]; // country packs: add yours here
+const PACKS = [gr, es, de, us]; // country packs: add yours here
 
 // IBAN: country code, 2 check digits, up to 30 letters/digits. Valid only if mod-97 == 1.
 function validIban(raw) {
@@ -42,8 +43,11 @@ const TEXT_TOPICS = [
 
 // Field names say a lot: { "nationality": "..." } is nationality whatever its value looks like.
 const KEY_HINTS = [
+  [/ssn|social.?security/i, "national_id", "Social Security number (SSN)"],
+  [/immigration|citizenship|visa.?status|residency.?status/i, "immigration_status", "Citizenship or immigration status"],
+  [/criminal|conviction|arrest|felony/i, "criminal_history", "Criminal history"],
   [/passport/i, "passport", "Passport number"],
-  [/nationality|citizenship|υπηκοότητα|εθνικότητα/i, "nationality", "Nationality"],
+  [/nationality|υπηκοότητα|εθνικότητα/i, "nationality", "Nationality"],
   [/religio/i, "religion", "Religion"],
   [/marital|family.?status|children|οικογενειακ/i, "family_status", "Family status"],
   [/health|medical|diagnos|illness|sick/i, "health", "Health information"],
@@ -113,7 +117,7 @@ export function mask(type, value) {
   if (type === "email") return v.replace(/^(.).*(@.*)$/, "$1***$2");
   if (type === "name") return v.split(/\s+/).map((w) => w[0] + "***").join(" ");
   if (type === "income") return "(amount hidden)";
-  if (["health", "religion", "nationality", "family_status"].includes(type)) return "(hidden)";
+  if (["health", "religion", "nationality", "immigration_status", "family_status", "criminal_history"].includes(type)) return "(hidden)";
   const tail = v.replace(/\s/g, "").slice(-4);
   return v.length <= 4 ? "****" : `****${tail}`;
 }

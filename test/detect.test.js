@@ -41,6 +41,16 @@ test("Spanish pack: valid NIF and NIE are found, a wrong check letter is not", (
   assert.deepEqual(types({ note: "NIF 12345678A" }), []);
 });
 
+test("US pack: an SSN with dashes is found; impossible ones (000, 666, 9xx) are not", () => {
+  assert.deepEqual(types({ note: "SSN 512-44-8193" }), ["national_id"]);
+  assert.deepEqual(types({ note: "000-44-8193 666-44-8193 912-44-8193" }), []);
+  assert.deepEqual(types({ ssn: "512448193" }), ["national_id"]);
+});
+
+test("immigration status and criminal history are found by field name", () => {
+  assert.deepEqual(types({ immigration_status: "H-1B visa", criminal_record: "none" }), ["criminal_history", "immigration_status"]);
+});
+
 test("health mentioned in free text is found, in more than one language", () => {
   assert.deepEqual(types({ notes: "He was on sick leave" }), ["health"]);
   assert.deepEqual(types({ notes: "Estuvo de baja médica" }), ["health"]);
