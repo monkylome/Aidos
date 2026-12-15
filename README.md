@@ -20,7 +20,7 @@ Big companies can put a gateway in front of their agents. A three-person account
 
 | What the agent tried to send | Aidos |
 |---|---|
-| Name, email, NIF (Spanish tax and VAT number) | ✅ sent: an invoice needs them |
+| Name, email, NIF (Spanish tax number) | ✅ sent: an invoice needs them |
 | Bank account (IBAN) | ❓ asks Maria: sent once, because she said yes |
 | Card number | ❌ blocked: an invoice doesn't need it |
 | "Javier was on **baja médica** (Spanish for sick leave) for two weeks" | 🔒 that phrase is withheld: health data |
@@ -45,7 +45,7 @@ Aidos does not guess, and an AI does not decide for you. In order:
 3. **What the purpose needs.** Open, editable *purpose profiles* (`profiles/*.json`) say what an invoice, a rental application, a delivery… actually needs, what can be sent as a range, and what is never needed.
 4. **Anything else: you decide.** If nobody answers in 60 seconds, nothing is sent (fail-closed).
 
-Detection is deterministic: real checksums for IBANs, cards and national IDs, field names, and words for health and other special categories. Country packs add national tax, VAT and ID numbers, each with its real check: `gr.js` (Greece: ΑΦΜ and EL VAT, ΑΜΚΑ), `es.js` (Spain: NIF, NIE, ES VAT), `de.js` (Germany: Steuer-ID, USt-IdNr). Anyone can write one for their country.
+Detection is deterministic: real checksums for IBANs, cards and national IDs, field names, and words for health and other special categories. Country packs add national tax, VAT and ID numbers, each with its real check: `gr.js` (Greece: ΑΦΜ and EL VAT, ΑΜΚΑ), `es.js` (Spain: NIF, NIE, NIF-IVA), `de.js` (Germany: Steuer-ID, USt-IdNr). Anyone can write one for their country.
 
 Aidos keeps only **masked** values in its history (`****3000`, `d***@example.com`), so the history can't become a leak itself.
 

@@ -28,6 +28,13 @@ test("German pack: a valid Steuer-ID is found, a wrong check digit is not", () =
   assert.deepEqual(types({ note: "ref 86095742718" }), []);
 });
 
+test("local names of tax fields are understood, and words that only contain them are not", () => {
+  for (const key of ["vat", "afm", "nif", "nif_iva", "cif", "USt-IdNr", "steuernummer", "tax_id"]) {
+    assert.deepEqual(types({ [key]: "123" }), ["tax_id"], key);
+  }
+  assert.deepEqual(types({ private_notes: "123", activity: "123" }), []);
+});
+
 test("Spanish pack: valid NIF and NIE are found, a wrong check letter is not", () => {
   assert.deepEqual(types({ note: "NIF 12345678Z" }), ["tax_id"]);
   assert.deepEqual(types({ note: "NIE X1234567L" }), ["tax_id"]);

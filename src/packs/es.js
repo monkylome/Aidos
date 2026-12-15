@@ -1,5 +1,5 @@
 // Country pack: Spain. The NIF (from the DNI) and the NIE are both used as tax IDs;
-// with the ES prefix, the NIF is also the VAT number.
+// with the ES prefix, the NIF is also the VAT (IVA) number: the NIF-IVA.
 // Both end in a check letter: the number modulo 23, looked up in this table.
 
 const LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE";
@@ -19,7 +19,7 @@ function validNie(s) {
 export default {
   country: "ES",
   detectors: [
-    { type: "tax_id", label: "Spanish VAT number (ES + NIF)", pattern: /\bES\d{8}[A-Z]\b/g, valid: (s) => validDni(s.slice(2)) },
+    { type: "tax_id", label: "Spanish VAT number (NIF-IVA)", pattern: /\bES\d{8}[A-Z]\b/g, valid: (s) => validDni(s.slice(2)) },
     { type: "tax_id", label: "Spanish tax ID (NIF)", pattern: /\b\d{8}[A-Z]\b/g, valid: validDni },
     { type: "tax_id", label: "Spanish foreigner ID (NIE)", pattern: /\b[XYZ]\d{7}[A-Z]\b/g, valid: validNie },
   ],

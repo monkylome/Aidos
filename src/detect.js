@@ -48,7 +48,8 @@ const KEY_HINTS = [
   [/marital|family.?status|children|οικογενειακ/i, "family_status", "Family status"],
   [/health|medical|diagnos|illness|sick/i, "health", "Health information"],
   [/salary|income|wage|μισθ|εισόδημα/i, "income", "Income"],
-  [/tax.?id|\bvat\b|\btin\b|\bafm\b|αφμ/i, "tax_id", "Tax ID"],
+  // Tax and VAT numbers go by local names: AFM (GR), NIF / NIE / CIF / IVA (ES), USt-IdNr / Steuer-ID (DE)…
+  [/tax.?id|αφμ|(?:^|[^a-z])(vat|tin|afm|nif|nie|cif|iva|ust.?id(?:nr)?|steuer.?id|steuernummer)(?:[^a-z]|$)/i, "tax_id", "Tax or VAT number"],
   [/iban|bank.?account/i, "iban", "Bank account (IBAN)"],
   [/card.?(number|no)|credit.?card/i, "card_number", "Payment card number"],
   [/^(full.?)?name$|first.?name|last.?name|surname|όνομα/i, "name", "Name"],
