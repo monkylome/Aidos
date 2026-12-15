@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { detect, mask } from "./detect.js";
 import { decide, apply, loadProfile, loadRules, saveRule } from "./policy.js";
 import { createHistory } from "./history.js";
-import { erasureRequest } from "./gdpr.js";
+import { erasureRequest } from "./erasure.js";
 import { startDashboard } from "./dashboard.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,7 +60,7 @@ function ask(finding, reason) {
 const CHOICE = { once: "allow", always: "allow", redact: "redact", deny: "deny", timeout: "timeout" };
 
 async function inspect(toolName, args) {
-  const profile = loadProfile(path.join(ROOT, "profiles"), recipient.purpose);
+  const profile = loadProfile(path.join(ROOT, "profiles"), recipient.purpose, recipient.jurisdiction);
   const rules = loadRules(RULES);
   const decisions = [];
   for (const finding of detect(args)) {

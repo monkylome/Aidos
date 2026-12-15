@@ -12,6 +12,7 @@ export function createHistory(file) {
       const at = new Date().toISOString();
       const lines = decisions.map(({ finding, action, reason }) => JSON.stringify({
         at, recipient: recipient.name || "(unidentified)", contact: recipient.contact || "", purpose: recipient.purpose || "",
+        jurisdiction: recipient.jurisdiction || "",
         tool, type: finding.type, label: finding.label, value: mask(finding.type, finding.match),
         field: finding.path.join("."), action, sent: action === "allow" || action === "transform", reason,
       }));
