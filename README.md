@@ -5,11 +5,17 @@
   </picture>
 </p>
 
+<p align="center"><b>No reason, no passage.</b></p>
+
 # Aidos
 
 **A privacy guardian for AI agents. Personal data leaves only if the task needs it, or if you say yes. If you don't answer, nothing is sent.**
 
 > *Aidos* (αἰδώς) is ancient Greek for the sense of discretion: knowing what not to say, and to whom. Prototype, December 2026.
+
+### ▶ Watch the 2-minute video
+
+<a href="https://youtu.be/FImuRUX9MDU"><img src="docs/video.png" alt="Watch the Aidos video on YouTube" width="640"></a>
 
 ![The Aidos page: a question waiting for an answer, who got what, and the history](docs/dashboard.png)
 
