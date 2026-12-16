@@ -60,25 +60,27 @@ const PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aidos</title>
 <style>
-  :root { --ink:#1b1d21; --muted:#6b7079; --line:#e3e5e8; --bg:#f7f7f5; --ok:#1f7a4d; --warn:#a15c00; --no:#b3261e; --accent:#2b4acb; }
+  :root { color-scheme:light dark; --ink:#1b1d21; --muted:#6b7079; --line:#e3e5e8; --bg:#f7f7f5; --card:#fff; --head:#fafafa; --ok:#1f7a4d; --warn:#a15c00; --no:#b3261e; --accent:#2b4acb; --ok-bg:#e3f3ea; --no-bg:#fbe7e5; --accent-bg:#eef0fb; --mark:#1b1d21; --dot:#15803d }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e6eaf0; --muted:#8b95a3; --line:#263040; --bg:#0b0f14; --card:#121821; --head:#0f141b; --ok:#4ade80; --warn:#fbbf24; --no:#f87171; --accent:#93a8ff; --ok-bg:#12301f; --no-bg:#3a1517; --accent-bg:#1b2240; --mark:#e6eaf0; --dot:#4ade80 } }
   * { box-sizing:border-box } body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; color:var(--ink); background:var(--bg) }
   main { max-width:920px; margin:0 auto; padding:24px 16px 64px }
   h1 { font-size:22px; margin:0 } .sub { color:var(--muted); margin:2px 0 24px }
   h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:32px 0 10px }
-  .ask { background:#fff; border:2px solid var(--warn); border-radius:12px; padding:16px; margin-bottom:12px }
+  .ask { background:var(--card); border:2px solid var(--warn); border-radius:12px; padding:16px; margin-bottom:12px }
   .ask b { font-size:17px } .why { color:var(--muted); margin:4px 0 12px } .val { font-family:ui-monospace,monospace }
-  .btns { display:flex; flex-wrap:wrap; gap:8px } button { font:inherit; border-radius:8px; border:1px solid var(--line); background:#fff; padding:9px 14px; cursor:pointer }
+  .btns { display:flex; flex-wrap:wrap; gap:8px } button { font:inherit; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:9px 14px; cursor:pointer }
   button.yes { background:var(--ok); color:#fff; border-color:var(--ok) } button.no { background:var(--no); color:#fff; border-color:var(--no) }
   .timer { color:var(--warn); font-size:13px; margin-top:8px } .empty { color:var(--muted); padding:8px 0 }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden }
-  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px } th { background:#fafafa; color:var(--muted); font-weight:600 }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px } th { background:var(--head); color:var(--muted); font-weight:600 }
   .tag { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600 }
-  .allow,.transform { background:#e3f3ea; color:var(--ok) } .block,.deny,.timeout { background:#fbe7e5; color:var(--no) } .redact { background:#eef0fb; color:var(--accent) }
-  .rcpt { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px; gap:12px }
-  textarea { width:100%; min-height:320px; font:13px/1.5 ui-monospace,monospace; padding:12px; border-radius:8px; border:1px solid var(--line); margin-top:10px }
+  .allow,.transform { background:var(--ok-bg); color:var(--ok) } .block,.deny,.timeout { background:var(--no-bg); color:var(--no) } .redact { background:var(--accent-bg); color:var(--accent) }
+  .rcpt { display:flex; justify-content:space-between; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px; gap:12px }
+  textarea { width:100%; min-height:320px; font:13px/1.5 ui-monospace,monospace; padding:12px; border-radius:8px; border:1px solid var(--line); margin-top:10px; background:var(--card); color:var(--ink) }
+  header { display:flex; align-items:center; gap:12px } header svg { width:36px; height:36px; flex-shrink:0 }
   @media (max-width:640px){ .hide-s { display:none } }
 </style></head><body><main>
-<h1>Aidos</h1><p class="sub">Nothing personal leaves without your say. If you don't answer, nothing is sent.</p>
+<header><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 102 V56 A30 30 0 0 1 90 56 V102" fill="none" stroke="var(--mark)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><line x1="16" y1="102" x2="104" y2="102" stroke="var(--mark)" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="80" r="9" fill="var(--dot)"/></svg><h1>Aidos</h1></header><p class="sub">Nothing personal leaves without your say. If you don't answer, nothing is sent.</p>
 <h2>Waiting for you</h2><div id="asks"></div>
 <h2>Who got what</h2><div id="rcpts"></div><div id="letter"></div>
 <h2>History</h2><div id="hist"></div>
